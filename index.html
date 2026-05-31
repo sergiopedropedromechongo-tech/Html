@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Admin</title>
+
+<style>
+body{
+background:#f5f5f5;
+font-family:Arial;
+margin:0;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ddd;
+border-radius:10px;
+box-sizing:border-box;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:15px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+h2{
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Painel Admin</h2>
+
+<input id="nome" placeholder="Nome do App">
+
+<input id="versao" placeholder="Versão">
+
+<input id="icone" placeholder="Link do Ícone">
+
+<input id="apk" placeholder="Link do APK">
+
+<textarea id="descricao" placeholder="Descrição"></textarea>
+
+<button onclick="salvar()">Publicar App</button>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+
+apiKey: "SUA_API_KEY",
+
+authDomain: "SEU_PROJETO.firebaseapp.com",
+
+databaseURL: "https://SEU_PROJETO-default-rtdb.firebaseio.com",
+
+projectId: "SEU_PROJETO",
+
+storageBucket: "",
+
+messagingSenderId: "",
+
+appId: ""
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getDatabase(app);
+
+window.salvar = function(){
+
+const dados = {
+
+nome: document.getElementById("nome").value,
+
+versao: document.getElementById("versao").value,
+
+icone: document.getElementById("icone").value,
+
+apk: document.getElementById("apk").value,
+
+descricao: document.getElementById("descricao").value
+
+};
+
+const novo = push(ref(db,"apps"));
+
+set(novo,dados);
+
+alert("App publicado!");
+
+}
+
+</script>
+
+</body>
+</html>
